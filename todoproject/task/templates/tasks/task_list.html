@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<h2>My Tasks</h2>
+
+<a href="{% url 'task-create' %}" class="btn btn-primary mb-2">Add Task</a>
+
+<form method="post" class="mb-3">
+    <select name="status">
+        <option value="">All</option>
+        <option value="Pending">Pending</option>
+        <option value="Completed">Completed</option>
+    </select>
+    <select name="order">
+        <option value="due_date">Due Date</option>
+        <option value="priority">Priority</option>
+    </select>
+    <button type="submit">Filter</button>
+</form>
+
+<table class="table table-bordered">
+<tr>
+    <th>Title</th>
+    <th>Priority</th>
+    <th>Status</th>
+    <th>Actions</th>
+</tr>
+
+{% for task in tasks %}
+<tr>
+    <td>{{ task.title }}</td>
+    <td>{{ task.priority }}</td>
+    <td>{{ task.status }}</td>
+    <td>
+        <a href="{% url 'task-update' task.id %}">Edit</a> |
+        <a href="{% url 'task-delete' task.id %}">Delete</a>
+    </td>
+</tr>
+{% endfor %}
+</table>
+
+{% endblock %}
